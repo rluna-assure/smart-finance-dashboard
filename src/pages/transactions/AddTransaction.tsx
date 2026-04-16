@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { TransactionService } from '../../services/transactionService';
 import { CategoryService } from '../../services/categoryService';
-import type { Category, Subcategory } from '../../models/category.model';
+import type { Category } from '../../models/category.model';
 import type { TransactionType, Currency } from '../../models/transaction.model';
 import { Plus, Save, X } from 'lucide-react';
 
@@ -18,7 +18,7 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
   const [currency, setCurrency] = useState<Currency>('USD');
   const [date, setDate] = useState<string>(new Date().toISOString().split('T')[0]);
   const [note, setNote] = useState<string>('');
-  
+
   const [categories, setCategories] = useState<Category[]>([]);
   const [newSubcategoryName, setNewSubcategoryName] = useState('');
   const [showAddSub, setShowAddSub] = useState(false);
@@ -35,7 +35,7 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!amount || isNaN(Number(amount)) || Number(amount) <= 0) {
       alert('Please enter a valid amount');
       return;
@@ -61,7 +61,7 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
 
   const handleAddSubcategory = () => {
     if (!newSubcategoryName.trim() || !selectedCategoryObj) return;
-    
+
     const updatedCats = CategoryService.addSubcategory(selectedCategoryObj.id, newSubcategoryName.trim());
     setCategories(updatedCats);
     setSubcategory(newSubcategoryName.trim());
@@ -82,8 +82,8 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
         <div style={{ display: 'flex', gap: '1rem' }}>
           <div style={{ flex: 1 }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Type</label>
-            <select 
-              value={type} 
+            <select
+              value={type}
               onChange={(e) => setType(e.target.value as TransactionType)}
               style={{ width: '100%', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white' }}
             >
@@ -93,8 +93,8 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
           </div>
           <div style={{ flex: 1 }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Currency</label>
-            <select 
-              value={currency} 
+            <select
+              value={currency}
               onChange={(e) => setCurrency(e.target.value as Currency)}
               style={{ width: '100%', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white' }}
             >
@@ -107,8 +107,8 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
 
         <div>
           <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Amount</label>
-          <input 
-            type="number" 
+          <input
+            type="number"
             step="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
@@ -121,8 +121,8 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
         <div style={{ display: 'flex', gap: '1rem' }}>
           <div style={{ flex: 1 }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Category</label>
-            <select 
-              value={category} 
+            <select
+              value={category}
               onChange={(e) => {
                 setCategory(e.target.value);
                 setSubcategory('');
@@ -135,13 +135,13 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
             </select>
           </div>
           <div style={{ flex: 1 }}>
-            <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between' }}>
+            <label style={{ display: 'flex', marginBottom: '0.5rem', color: 'var(--text-muted)', justifyContent: 'space-between' }}>
               Subcategory
               {!showAddSub && <Plus size={16} onClick={() => setShowAddSub(true)} style={{ cursor: 'pointer' }} />}
             </label>
             {showAddSub ? (
               <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <input 
+                <input
                   value={newSubcategoryName}
                   onChange={(e) => setNewSubcategoryName(e.target.value)}
                   placeholder="New sub..."
@@ -150,8 +150,8 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
                 <button type="button" onClick={handleAddSubcategory} style={{ padding: '0 1rem', borderRadius: '12px', background: 'var(--accent-color)', color: 'white', border: 'none' }}>Add</button>
               </div>
             ) : (
-              <select 
-                value={subcategory} 
+              <select
+                value={subcategory}
                 onChange={(e) => setSubcategory(e.target.value)}
                 style={{ width: '100%', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white' }}
               >
@@ -166,8 +166,8 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
 
         <div>
           <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Date</label>
-          <input 
-            type="date" 
+          <input
+            type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
             required
@@ -177,7 +177,7 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
 
         <div>
           <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Note (Optional)</label>
-          <textarea 
+          <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Add a note..."
@@ -185,8 +185,8 @@ export function AddTransaction({ onSuccess, onCancel }: AddTransactionProps) {
           />
         </div>
 
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           style={{ marginTop: '1rem', padding: '1rem', borderRadius: '12px', background: 'var(--accent-color)', color: 'white', border: 'none', fontWeight: '600', fontSize: '1.1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' }}
         >
           <Save size={20} />

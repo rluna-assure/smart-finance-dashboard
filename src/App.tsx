@@ -4,7 +4,7 @@ import { StatCard } from './components/StatCard';
 import { ExpenseChart } from './components/ExpenseChart';
 import { AiInsights } from './components/AiInsights';
 import { useFinanceData } from './hooks/useFinanceData';
-import { DollarSign, CreditCard, PiggyBank, Receipt, TrendingUp, TrendingDown } from 'lucide-react';
+import { DollarSign, Receipt, TrendingUp, TrendingDown } from 'lucide-react';
 import { AddTransaction } from './pages/transactions/AddTransaction';
 import { TransactionHistory } from './pages/transactions/TransactionHistory';
 import { CategoryChart } from './components/transactions/TransactionChart';
@@ -42,29 +42,29 @@ function App() {
         return (
           <>
             <div className="stats-grid">
-              <StatCard 
-                title="Total Balance" 
-                value={`$${stats.totalBalance.toLocaleString()}`} 
-                icon={<DollarSign size={24} />} 
-                trend="12.5%" 
-                trendPositive={true} 
+              <StatCard
+                title="Total Balance"
+                value={`$${stats.totalBalance.toLocaleString()}`}
+                icon={<DollarSign size={24} />}
+                trend="12.5%"
+                trendPositive={true}
               />
-              <StatCard 
-                title="Monthly Spending" 
-                value={`$${stats.monthlySpending.toLocaleString()}`} 
-                icon={<Receipt size={24} />} 
-                trend="4.2%" 
-                trendPositive={false} 
+              <StatCard
+                title="Monthly Spending"
+                value={`$${stats.monthlySpending.toLocaleString()}`}
+                icon={<Receipt size={24} />}
+                trend="4.2%"
+                trendPositive={false}
               />
-              <StatCard 
-                title="Current Month Income" 
-                value={`$${monthlySummary.income.toLocaleString()}`} 
-                icon={<TrendingUp size={24} />} 
+              <StatCard
+                title="Current Month Income"
+                value={`$${monthlySummary.income.toLocaleString()}`}
+                icon={<TrendingUp size={24} />}
               />
-              <StatCard 
-                title="Current Month Expenses" 
-                value={`$${monthlySummary.expenses.toLocaleString()}`} 
-                icon={<TrendingDown size={24} />} 
+              <StatCard
+                title="Current Month Expenses"
+                value={`$${monthlySummary.expenses.toLocaleString()}`}
+                icon={<TrendingDown size={24} />}
               />
             </div>
 
@@ -72,7 +72,7 @@ function App() {
               <ExpenseChart data={expenseData} />
               <CategoryChart />
             </div>
-            
+
             <div style={{ marginTop: '2rem' }}>
               <AiInsights insights={insights} />
             </div>
@@ -80,9 +80,9 @@ function App() {
         );
       case 'add-transaction':
         return (
-          <AddTransaction 
-            onSuccess={() => setCurrentView('history')} 
-            onCancel={() => setCurrentView('dashboard')} 
+          <AddTransaction
+            onSuccess={() => setCurrentView('history')}
+            onCancel={() => setCurrentView('dashboard')}
           />
         );
       case 'history':
@@ -95,17 +95,17 @@ function App() {
   return (
     <div className="dashboard-layout">
       <Sidebar currentView={currentView} onViewChange={(view) => setCurrentView(view)} />
-      
+
       <main className="dashboard-main">
         <header className="top-bar">
           <div>
             <h1 style={{ fontSize: '1.8rem', fontWeight: '600' }}>
-              {currentView === 'dashboard' ? 'Dashboard' : 
-               currentView === 'add-transaction' ? 'Add Transaction' : 'Transaction History'}
+              {currentView === 'dashboard' ? 'Dashboard' :
+                currentView === 'add-transaction' ? 'Add Transaction' : 'Transaction History'}
             </h1>
             <p style={{ color: 'var(--text-muted)' }}>
-              {currentView === 'dashboard' ? "Welcome back! Here's your financial summary." : 
-               currentView === 'add-transaction' ? "Log a new income or expense entry." : "Manage and track your previous transactions."}
+              {currentView === 'dashboard' ? "Welcome back! Here's your financial summary." :
+                currentView === 'add-transaction' ? "Log a new income or expense entry." : "Manage and track your previous transactions."}
             </p>
           </div>
           <div className="glass-panel" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '1rem', borderRadius: '99px' }}>

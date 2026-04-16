@@ -1,4 +1,4 @@
-import { LayoutDashboard, PlusCircle, History, Wallet, TrendingUp, CreditCard, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, PlusCircle, History, LogOut } from 'lucide-react';
 
 interface SidebarProps {
   currentView: string;

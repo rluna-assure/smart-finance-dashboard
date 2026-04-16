@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { TransactionService } from '../../services/transactionService';
 import type { Transaction } from '../../models/transaction.model';
-import { Search, Filter, Calendar, ArrowUpDown } from 'lucide-react';
+import { Search, Filter, Calendar } from 'lucide-react';
 
 export function TransactionHistory() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -26,11 +26,11 @@ export function TransactionHistory() {
         const typeMatch = filterType === 'all' || t.type === filterType;
         const categoryMatch = filterCategory === 'all' || t.category === filterCategory;
         const dateMatch = (!startDate || t.date >= startDate) && (!endDate || t.date <= endDate);
-        const searchMatch = !searchTerm || 
-          t.category.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        const searchMatch = !searchTerm ||
+          t.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
           t.subcategory.toLowerCase().includes(searchTerm.toLowerCase()) ||
           t.note?.toLowerCase().includes(searchTerm.toLowerCase());
-        
+
         return typeMatch && categoryMatch && dateMatch && searchMatch;
       })
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -42,9 +42,9 @@ export function TransactionHistory() {
         <h2 style={{ fontSize: '1.8rem', fontWeight: '600' }}>Transaction History</h2>
         <div className="glass-panel" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <Search size={18} color="var(--text-muted)" />
-          <input 
-            type="text" 
-            placeholder="Search notes or categories..." 
+          <input
+            type="text"
+            placeholder="Search notes or categories..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{ background: 'transparent', border: 'none', color: 'white', outline: 'none', width: '200px' }}
@@ -57,8 +57,8 @@ export function TransactionHistory() {
           <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Filter size={14} /> Type
           </label>
-          <select 
-            value={filterType} 
+          <select
+            value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
             style={{ padding: '0.5rem', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', color: 'white', border: '1px solid rgba(255,255,255,0.1)' }}
           >
@@ -72,8 +72,8 @@ export function TransactionHistory() {
           <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Filter size={14} /> Category
           </label>
-          <select 
-            value={filterCategory} 
+          <select
+            value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
             style={{ padding: '0.5rem', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', color: 'white', border: '1px solid rgba(255,255,255,0.1)' }}
           >
@@ -86,9 +86,9 @@ export function TransactionHistory() {
           <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Calendar size={14} /> From
           </label>
-          <input 
-            type="date" 
-            value={startDate} 
+          <input
+            type="date"
+            value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
             style={{ padding: '0.5rem', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', color: 'white', border: '1px solid rgba(255,255,255,0.1)' }}
           />
@@ -98,9 +98,9 @@ export function TransactionHistory() {
           <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <Calendar size={14} /> To
           </label>
-          <input 
-            type="date" 
-            value={endDate} 
+          <input
+            type="date"
+            value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
             style={{ padding: '0.5rem', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', color: 'white', border: '1px solid rgba(255,255,255,0.1)' }}
           />
